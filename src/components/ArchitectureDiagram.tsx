@@ -24,18 +24,18 @@ export default function ArchitectureDiagram({ requests, config }: ArchitectureDi
     // Let's use a flex container for nodes and absolute positioning for particles.
 
     return (
-        <div className="w-full h-full flex flex-col items-center justify-center py-12">
+        <div className="w-full h-full flex flex-col items-center justify-center py-8 lg:py-12">
             {/* Node Line */}
-            <div className="flex items-center justify-between w-full max-w-4xl px-12 relative z-10">
+            <div className="flex items-center justify-between w-full max-w-4xl px-4 md:px-12 relative z-10">
                 {/* Connection Line Background */}
-                <div className="absolute top-1/2 left-12 right-12 h-0.5 bg-neutral-700 -z-10" />
+                <div className="absolute top-1/2 left-4 right-4 md:left-12 md:right-12 h-0.5 bg-neutral-700 -z-10" />
 
                 {NODES.map((node, index) => (
-                    <div key={node} className="flex flex-col items-center gap-4 bg-neutral-900 p-4 rounded-xl border border-neutral-800 shadow-xl relative z-20">
-                        <div className="p-3 bg-neutral-800 rounded-full border border-neutral-700">
+                    <div key={node} className="flex flex-col items-center gap-2 md:gap-4 bg-neutral-900 p-2 md:p-4 rounded-xl border border-neutral-800 shadow-xl relative z-20 transition-all">
+                        <div className="p-2 md:p-3 bg-neutral-800 rounded-full border border-neutral-700">
                             <NodeIcon index={index} />
                         </div>
-                        <span className="text-sm font-medium text-neutral-300">{node}</span>
+                        <span className="text-xs md:text-sm font-medium text-neutral-300">{node}</span>
                     </div>
                 ))}
             </div>
@@ -62,7 +62,7 @@ export default function ArchitectureDiagram({ requests, config }: ArchitectureDi
          If we have padding px-12, the "track" is the inner width.
       */}
 
-            <div className="absolute top-1/2 left-12 right-12 h-1 transform -translate-y-1/2 pointer-events-none">
+            <div className="absolute top-1/2 left-4 right-4 md:left-12 md:right-12 h-1 transform -translate-y-1/2 pointer-events-none">
                 {requests.filter(r => r.status !== 'completed' && r.status !== 'failed').map((req) => {
                     // Calculate absolute position percentage
                     const segmentWidth = 100 / (NODES.length - 1); // 33.33% per jump
